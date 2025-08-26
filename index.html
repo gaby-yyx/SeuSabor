@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Sabor - Monte Seu Lanche</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --cor-verde: #4CAF50;
+            --cor-amarelo: #FFD700;
+            --cor-amarelo-escuro: #FFC107;
+            --cor-cinza-claro: #f4f4f4;
+            --cor-cinza-escuro: #333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-cinza-claro);
+            color: var(--cor-cinza-escuro);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 2rem 0;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cor-verde);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--cor-amarelo);
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-top: -1rem;
+            color: var(--cor-cinza-escuro);
+        }
+
+        .content {
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 2rem;
+        }
+
+        .carousel-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            box-sizing: border-box;
+            background: #fff;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-item img {
+            max-width: 80%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-item h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--cor-amarelo-escuro);
+            margin-bottom: 0.5rem;
+        }
+
+        .carousel-item p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-carousel {
+            padding: 1rem 2rem;
+            background-color: var(--cor-verde);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-carousel:hover {
+            background-color: #388e3c;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 1rem;
+            box-sizing: border-box;
+        }
+
+        .nav-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .btn-montar-container {
+            margin-top: 2rem;
+        }
+
+        .btn-montar {
+            padding: 1.2rem 2.5rem;
+            background-color: var(--cor-amarelo);
+            color: var(--cor-cinza-escuro);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-montar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            text-align: left;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .modal h2 {
+            font-size: 2rem;
+            color: var(--cor-verde);
+            margin-bottom: 1.5rem;
+        }
+
+        .step {
+            margin-bottom: 2rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            color: var(--cor-amarelo-escuro);
+            border-bottom: 2px solid var(--cor-cinza-claro);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+        
+        .option-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid var(--cor-cinza-claro);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.3s;
+            text-align: center;
+        }
+
+        .option-item.selected {
+            border-color: var(--cor-verde);
+            box-shadow: 0 0 5px var(--cor-verde);
+        }
+        
+        .option-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 0.5rem;
+        }
+
+        .option-item span {
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .option-item p {
+            font-size: 0.8rem;
+            margin: 0;
+            color: #666;
+        }
+        .btn-modal-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn-modal {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-back {
+            background-color: #ddd;
+            border: none;
+            color: var(--cor-cinza-escuro);
+        }
+
+        .btn-next, .btn-finish, .btn-action, .btn-service {
+            background-color: var(--cor-verde);
+            color: white;
+            border: none;
+        }
+        .btn-next.disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            width: 0%;
+            background-color: var(--cor-verde);
+            border-radius: 10px;
+            transition: width 0.5s ease-in-out;
+        }
+
+        .checkout-options button {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--cor-verde);
+            background-color: white;
+            color: var(--cor-verde);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            margin-bottom: 1rem;
+        }
+        .checkout-options button:hover {
+            background-color: var(--cor-verde);
+            color: white;
+        }
+        .checkout-options h3 {
+            margin-top: 0;
+        }
+
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .payment-form label {
+            font-weight: 600;
+        }
+        .payment-form input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        #cartModal .modal-content {
+            padding: 2rem;
+        }
+        #cartItemsList {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+            border-top: 1px solid #ccc;
+        }
+        #cartItemsList li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-item-name {
+            font-weight: 600;
+        }
+        .cart-item-price {
+            color: var(--cor-verde);
+            font-weight: 700;
+        }
+        .cart-total {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            border-top: 2px solid var(--cor-verde);
+            padding-top: 1rem;
+        }
+        .cart-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        .cart-buttons button {
+            flex: 1;
+            margin: 0 0.5rem;
+        }
+        .btn-continue {
+            background-color: #ddd;
+            color: var(--cor-cinza-escuro);
+        }
+        .btn-finish-order {
+            background-color: var(--cor-verde);
+            color: white;
+        }
+        .service-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .service-options button {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .address-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .address-form input {
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .cart-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--cor-amarelo);
+            color: var(--cor-cinza-escuro);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 1001;
+        }
+
+        .cart-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .cart-button .material-icons {
+            font-size: 30px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--cor-verde);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="cart-button" id="cartBtn">
+        <span class="material-icons">shopping_cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+    
+    <header>
+        <div class="logo">Seu<span>Sabor</span></div>
+        <div class="slogan">Seu lanche. Seu jeito.</div>
+    </header>
+
+    <main class="content">
+        <h2>Nossas Especialidades</h2>
+        <div class="carousel-container">
+            <div class="carousel" id="carousel">
+                <div class="carousel-item" data-id="classico">
+                    <img src="Screenshot_1.png" alt="O Clássico">
+                    <h3>O Clássico</h3>
+                    <p>Uma combinação que nunca falha. Frango suculento, queijo cremoso e vegetais frescos.</p>
+                    <button class="btn-carousel btn-ready-made">Quero este!</button>
+                </div>
+                <div class="carousel-item" data-id="poderoso">
+                    <img src="Screenshot_2.png" alt="O Poderoso">
+                    <h3>O Poderoso</h3>
+                    <p>Para os fortes. Rosbife, queijo provolone e o toque adocicado da cebola.</p>
+                    <button class="btn-carousel btn-ready-made">Quero este!</button>
+                </div>
+                <div class="carousel-item" data-id="veggie">
+                    <img src="Screenshot_3.png" alt="O Veggie">
+                    <h3>O Veggie</h3>
+                    <p>Sabores da natureza. Falafel crocante, vegetais grelhados e o frescor do molho especial.</p>
+                    <button class="btn-carousel btn-ready-made">Quero este!</button>
+                </div>
+            </div>
+            <div class="carousel-nav">
+                <button class="nav-btn" id="prevBtn">&lt;</button>
+                <button class="nav-btn" id="nextBtn">&gt;</button>
+            </div>
+        </div>
+
+        <div class="btn-montar-container">
+            <button class="btn-montar" id="openModalBtn">Monte seu lanche</button>
+        </div>
+    </main>
+
+    <div id="buildModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModalBtn">&times;</span>
+            <h2>Monte seu lanche</h2>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div id="step-1" class="step">
+                <h3 class="step-title">1. Escolha o pão e o tamanho</h3>
+                <div class="options-grid">
+                    <div class="option-item" data-value="Pão Italiano Branco" data-price="2.00">
+                        <img src="https://via.placeholder.com/80?text=Pão+Italiano" alt="Pão Italiano Branco">
+                        <span>Pão Italiano Branco</span>
+                    </div>
+                    <div class="option-item" data-value="Pão de Parmesão" data-price="2.50">
+                        <img src="https://via.placeholder.com/80?text=Pão+Parmesão" alt="Pão de Parmesão">
+                        <span>Pão de Parmesão</span>
+                    </div>
+                    <div class="option-item" data-value="Pão Integral" data-price="2.00">
+                        <img src="https://via.placeholder.com/80?text=Pão+Integral" alt="Pão Integral">
+                        <span>Pão Integral</span>
+                    </div>
+                </div>
+                <div class="options-grid" style="margin-top: 1rem;">
+                    <div class="option-item" data-value="15cm" data-price="10.00">
+                        <img src="https://via.placeholder.com/80?text=15cm" alt="15 cm">
+                        <span>15 cm</span>
+                    </div>
+                    <div class="option-item" data-value="30cm" data-price="18.00">
+                        <img src="https://via.placeholder.com/80?text=30cm" alt="30 cm">
+                        <span>30 cm</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="step-2" class="step" style="display: none;">
+                <h3 class="step-title">2. Selecione a proteína</h3>
+                <div class="options-grid">
+                    <div class="option-item" data-value="Frango Grelhado" data-price="8.00">
+                        <img src="https://via.placeholder.com/80?text=Frango" alt="Frango Grelhado">
+                        <span>Frango Grelhado</span>
+                    </div>
+                    <div class="option-item" data-value="Carne de Panela" data-price="10.00">
+                        <img src="https://via.placeholder.com/80?text=Carne" alt="Carne de Panela">
+                        <span>Carne de Panela</span>
+                    </div>
+                    <div class="option-item" data-value="Rosbife" data-price="12.00">
+                        <img src="https://via.placeholder.com/80?text=Rosbife" alt="Rosbife">
+                        <span>Rosbife</span>
+                    </div>
+                    <div class="option-item" data-value="Falafel (Vegano)" data-price="7.00">
+                        <img src="https://via.placeholder.com/80?text=Falafel" alt="Falafel (Vegano)">
+                        <span>Falafel (Vegano)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step-3" class="step" style="display: none;">
+                <h3 class="step-title">3. Adicione o queijo</h3>
+                <div class="options-grid">
+                    <div class="option-item" data-value="Muçarela" data-price="3.00">
+                        <img src="https://via.placeholder.com/80?text=Mussarela" alt="Muçarela">
+                        <span>Muçarela</span>
+                    </div>
+                    <div class="option-item" data-value="Provolone" data-price="4.00">
+                        <img src="https://via.placeholder.com/80?text=Provolone" alt="Provolone">
+                        <span>Provolone</span>
+                    </div>
+                    <div class="option-item" data-value="Cheddar" data-price="3.50">
+                        <img src="https://via.placeholder.com/80?text=Cheddar" alt="Cheddar">
+                        <span>Cheddar</span>
+                    </div>
+                    <div class="option-item" data-value="Sem Queijo" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Sem+Queijo" alt="Sem Queijo">
+                        <span>Sem Queijo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step-4" class="step" style="display: none;">
+                <h3 class="step-title">4. Escolha os vegetais (pode escolher vários)</h3>
+                <div class="options-grid">
+                    <div class="option-item multiple" data-value="Alface" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Alface" alt="Alface">
+                        <span>Alface</span>
+                    </div>
+                    <div class="option-item multiple" data-value="Tomate" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Tomate" alt="Tomate">
+                        <span>Tomate</span>
+                    </div>
+                    <div class="option-item multiple" data-value="Pepino" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Pepino" alt="Pepino">
+                        <span>Pepino</span>
+                    </div>
+                    <div class="option-item multiple" data-value="Pimentão" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Pimentão" alt="Pimentão">
+                        <span>Pimentão</span>
+                    </div>
+                    <div class="option-item multiple" data-value="Cebola Roxa" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Cebola" alt="Cebola Roxa">
+                        <span>Cebola Roxa</span>
+                    </div>
+                    <div class="option-item multiple" data-value="Azeitona" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Azeitona" alt="Azeitona">
+                        <span>Azeitona</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step-5" class="step" style="display: none;">
+                <h3 class="step-title">5. Selecione o molho</h3>
+                <div class="options-grid">
+                    <div class="option-item" data-value="Maionese" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Maionese" alt="Maionese">
+                        <span>Maionese</span>
+                    </div>
+                    <div class="option-item" data-value="Mostarda e Mel" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Mostarda+e+Mel" alt="Mostarda e Mel">
+                        <span>Mostarda e Mel</span>
+                    </div>
+                    <div class="option-item" data-value="Barbecue" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Barbecue" alt="Barbecue">
+                        <span>Barbecue</span>
+                    </div>
+                    <div class="option-item" data-value="Iogurte" data-price="0.00">
+                        <img src="https://via.placeholder.com/80?text=Iogurte" alt="Iogurte">
+                        <span>Iogurte</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-modal-group">
+                <button class="btn-modal btn-back" id="backBtn" style="display: none;">Voltar</button>
+                <button class="btn-modal btn-next" id="nextBtnModal">Próximo</button>
+                <button class="btn-modal btn-finish" id="finishBtn" style="display: none;">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="readyMadeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeReadyMadeModal">&times;</span>
+            <h2 id="readyMadeTitle">Escolha sua versão do "Lanche"</h2>
+            <div class="options-grid" id="ready-made-options">
+            </div>
+            <button class="btn-action" id="addReadyMadeToCartBtn" style="display: none; width: 100%; margin-top: 1rem;">Adicionar ao Carrinho</button>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeCartModal">&times;</span>
+            <h2>Seu Carrinho</h2>
+            <ul id="cartItemsList">
+            </ul>
+            <div class="cart-total">
+                Total: R$ <span id="cartTotalPrice">0.00</span>
+            </div>
+            <div class="cart-buttons">
+                <button class="btn-modal btn-continue" id="continueBtn">Continuar Pedindo</button>
+                <button class="btn-modal btn-finish-order" id="finishOrderBtn">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeServiceModal">&times;</span>
+            <h2>Como você prefere?</h2>
+            <div class="service-options">
+                <button class="btn-service" id="pickupBtn">Retirada no Local</button>
+                <button class="btn-service" id="deliveryBtn">Entrega</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addressModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeAddressModal">&times;</span>
+            <h2>Dados de Entrega</h2>
+            <form id="addressForm" class="address-form">
+                <input type="text" id="streetInput" placeholder="Rua" required>
+                <input type="text" id="numberInput" placeholder="Número" required>
+                <input type="text" id="neighborhoodInput" placeholder="Bairro" required>
+                <input type="text" id="complementInput" placeholder="Complemento (opcional)">
+                <button type="submit" class="btn-action">Confirmar Endereço</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let cartItems = [];
+            
+            const prices = {
+                'classico': 25.00,
+                'poderoso': 28.00,
+                'veggie': 22.00
+            };
+
+            const carousel = document.getElementById('carousel');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const carouselItems = document.querySelectorAll('.carousel-item');
+            let currentIndex = 0;
+
+            const buildModal = document.getElementById('buildModal');
+            const openBuildModalBtn = document.getElementById('openModalBtn');
+            const closeBuildModalBtn = document.getElementById('closeModalBtn');
+            const nextBtnBuild = document.getElementById('nextBtnModal');
+            const backBtnBuild = document.getElementById('backBtn');
+            const finishBtnBuild = document.getElementById('finishBtn');
+            const progressBar = document.getElementById('progressBar');
+            let currentBuildStep = 1;
+            const totalBuildSteps = 5;
+            const buildSteps = [
+                document.getElementById('step-1'),
+                document.getElementById('step-2'),
+                document.getElementById('step-3'),
+                document.getElementById('step-4'),
+                document.getElementById('step-5'),
+            ];
+
+            const readyMadeModal = document.getElementById('readyMadeModal');
+            const closeReadyMadeModalBtn = document.getElementById('closeReadyMadeModal');
+            const readyMadeButtons = document.querySelectorAll('.btn-ready-made');
+            const readyMadeOptionsContainer = document.getElementById('ready-made-options');
+            const readyMadeTitle = document.getElementById('readyMadeTitle');
+            const addReadyMadeToCartBtn = document.getElementById('addReadyMadeToCartBtn');
+
+            const cartModal = document.getElementById('cartModal');
+            const closeCartModalBtn = document.getElementById('closeCartModal');
+            const cartItemsList = document.getElementById('cartItemsList');
+            const cartTotalPrice = document.getElementById('cartTotalPrice');
+            const continueBtn = document.getElementById('continueBtn');
+            const finishOrderBtn = document.getElementById('finishOrderBtn');
+
+            const cartBtn = document.getElementById('cartBtn');
+            const cartCount = document.getElementById('cartCount');
+            
+            const serviceModal = document.getElementById('serviceModal');
+            const closeServiceModalBtn = document.getElementById('closeServiceModal');
+            const pickupBtn = document.getElementById('pickupBtn');
+            const deliveryBtn = document.getElementById('deliveryBtn');
+
+            const addressModal = document.getElementById('addressModal');
+            const closeAddressModalBtn = document.getElementById('closeAddressModal');
+            const addressForm = document.getElementById('addressForm');
+            const streetInput = document.getElementById('streetInput');
+            const numberInput = document.getElementById('numberInput');
+            const neighborhoodInput = document.getElementById('neighborhoodInput');
+            const complementInput = document.getElementById('complementInput');
+
+            function updateCartCount() {
+                cartCount.textContent = cartItems.length;
+            }
+
+            function loadCartFromSession() {
+                const storedCart = sessionStorage.getItem('cartItems');
+                if (storedCart) {
+                    cartItems = JSON.parse(storedCart);
+                    updateCartCount();
+                }
+            }
+
+            cartBtn.addEventListener('click', () => {
+                sessionStorage.setItem('cartItems', JSON.stringify(cartItems));
+                window.location.href = 'itensdocarrinho.html';
+            });
+
+            function updateCarousel() {
+                carousel.style.transform = `translateX(${-currentIndex * 100}%)`;
+            }
+
+            function updateBuildModalState() {
+                buildSteps.forEach((step, index) => {
+                    step.style.display = (index + 1 === currentBuildStep) ? 'block' : 'none';
+                });
+                nextBtnBuild.style.display = (currentBuildStep < totalBuildSteps) ? 'block' : 'none';
+                finishBtnBuild.style.display = (currentBuildStep === totalBuildSteps) ? 'block' : 'none';
+                backBtnBuild.style.display = (currentBuildStep > 1) ? 'block' : 'none';
+                updateProgressBar();
+            }
+
+            function updateProgressBar() {
+                const progress = (currentBuildStep - 1) / (totalBuildSteps - 1) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            function addToCart(item) {
+                cartItems.push(item);
+                renderCart();
+                updateCartCount();
+                buildModal.style.display = 'none';
+                readyMadeModal.style.display = 'none';
+                cartModal.style.display = 'flex';
+                sessionStorage.setItem('cartItems', JSON.stringify(cartItems));
+            }
+
+            function renderCart() {
+                cartItemsList.innerHTML = '';
+                let total = 0;
+                cartItems.forEach(item => {
+                    const listItem = document.createElement('li');
+                    listItem.innerHTML = `
+                        <span class="cart-item-name">${item.name}</span>
+                        <span class="cart-item-price">R$ ${item.price.toFixed(2)}</span>
+                    `;
+                    cartItemsList.appendChild(listItem);
+                    total += item.price;
+                });
+                cartTotalPrice.textContent = total.toFixed(2);
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % carouselItems.length;
+                updateCarousel();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + carouselItems.length) % carouselItems.length;
+                updateCarousel();
+            });
+
+            openBuildModalBtn.addEventListener('click', () => {
+                buildModal.style.display = 'flex';
+                currentBuildStep = 1;
+                updateBuildModalState();
+            });
+
+            closeBuildModalBtn.addEventListener('click', () => {
+                buildModal.style.display = 'none';
+            });
+
+            nextBtnBuild.addEventListener('click', () => {
+                const stepOptions = buildSteps[currentBuildStep - 1].querySelectorAll('.option-item');
+                const selected = Array.from(stepOptions).some(item => item.classList.contains('selected'));
+                if (selected) {
+                    if (currentBuildStep < totalBuildSteps) {
+                        currentBuildStep++;
+                        updateBuildModalState();
+                    }
+                } else {
+                    alert('Por favor, selecione uma opção para continuar.');
+                }
+            });
+
+            backBtnBuild.addEventListener('click', () => {
+                if (currentBuildStep > 1) {
+                    currentBuildStep--;
+                    updateBuildModalState();
+                }
+            });
+
+            const optionItems = document.querySelectorAll('.option-item');
+            optionItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const stepContainer = item.closest('.step');
+                    if (!item.classList.contains('multiple')) {
+                        const siblings = stepContainer.querySelectorAll('.option-item');
+                        siblings.forEach(sibling => sibling.classList.remove('selected'));
+                    }
+                    item.classList.toggle('selected');
+                });
+            });
+
+            finishBtnBuild.addEventListener('click', () => {
+                const selectedOptions = document.querySelectorAll('.option-item.selected');
+                
+                const priceOptions = Array.from(selectedOptions).filter(option => option.dataset.price);
+                
+                if (priceOptions.length < 2) {
+                     alert('Por favor, selecione uma opção de pão/tamanho e uma de proteína.');
+                    return;
+                }
+                
+                let totalLanche = 0;
+                let detalhes = [];
+
+                priceOptions.forEach(option => {
+                    const value = option.dataset.value;
+                    const price = parseFloat(option.dataset.price);
+                    if (!isNaN(price)) {
+                        totalLanche += price;
+                    }
+                    detalhes.push(`${value}`);
+                });
+
+                const lanchePersonalizado = {
+                    name: `Lanche Personalizado`,
+                    details: detalhes.join(', '),
+                    price: totalLanche
+                };
+
+                addToCart(lanchePersonalizado);
+            });
+
+            readyMadeButtons.forEach(btn => {
+                btn.addEventListener('click', (event) => {
+                    const lancheId = event.target.closest('.carousel-item').dataset.id;
+                    const lancheName = event.target.closest('.carousel-item').querySelector('h3').textContent;
+                    
+                    readyMadeTitle.textContent = `Escolha sua versão do "${lancheName}"`;
+                    readyMadeOptionsContainer.innerHTML = '';
+                    addReadyMadeToCartBtn.style.display = 'none';
+
+                    let options = [];
+                    if (lancheId === 'classico') {
+                        options = [
+                            { nome: 'Pão Italiano', desc: 'Com queijo mussarela e alface fresca', price: 25.00 },
+                            { nome: 'Pão Integral', desc: 'Com queijo branco e mix de folhas', price: 25.00 },
+                            { nome: 'Pão de Gergelim', desc: 'Com queijo cheddar e salada padrão', price: 25.00 }
+                        ];
+                    } else if (lancheId === 'poderoso') {
+                        options = [
+                            { nome: 'Com Queijo Provolone', desc: 'A versão original com molho de mostarda', price: 28.00 },
+                            { nome: 'Com Bacon Crocante', desc: 'Bacon extra e queijo cheddar derretido', price: 28.00 },
+                            { nome: 'Com Pimentões Grelhados', desc: 'Um toque especial e adocicado', price: 28.00 }
+                        ];
+                    } else if (lancheId === 'veggie') {
+                        options = [
+                            { nome: 'Com Molho de Iogurte', desc: 'Falafel crocante, pimentões e pepino', price: 22.00 },
+                            { nome: 'Com Molho Barbecue', desc: 'Cogumelos grelhados e cebola roxa', price: 22.00 },
+                            { nome: 'Com Queijo Branco', desc: 'Falafel, queijo coalho e vegetais', price: 22.00 }
+                        ];
+                    }
+
+                    options.forEach(opt => {
+                        const item = document.createElement('div');
+                        item.classList.add('option-item');
+                        item.innerHTML = `
+                            <span>${opt.nome}</span>
+                            <p>${opt.desc}</p>
+                        `;
+                        item.addEventListener('click', () => {
+                            const allOptions = readyMadeOptionsContainer.querySelectorAll('.option-item');
+                            allOptions.forEach(o => o.classList.remove('selected'));
+                            item.classList.add('selected');
+                            addReadyMadeToCartBtn.style.display = 'block';
+                            addReadyMadeToCartBtn.dataset.lanche = `${lancheName} - ${opt.nome}`;
+                            addReadyMadeToCartBtn.dataset.price = opt.price;
+                        });
+                        readyMadeOptionsContainer.appendChild(item);
+                    });
+
+                    readyMadeModal.style.display = 'flex';
+                });
+            });
+
+            closeReadyMadeModalBtn.addEventListener('click', () => {
+                readyMadeModal.style.display = 'none';
+            });
+
+            addReadyMadeToCartBtn.addEventListener('click', () => {
+                const selectedOption = readyMadeOptionsContainer.querySelector('.option-item.selected');
+                if (selectedOption) {
+                    const lancheName = addReadyMadeToCartBtn.dataset.lanche;
+                    const lanchePrice = parseFloat(addReadyMadeToCartBtn.dataset.price);
+                    const item = {
+                        name: lancheName,
+                        price: lanchePrice
+                    };
+                    addToCart(item);
+                } else {
+                    alert('Por favor, selecione uma opção para adicionar ao carrinho.');
+                }
+            });
+
+            closeCartModalBtn.addEventListener('click', () => {
+                cartModal.style.display = 'none';
+            });
+
+            continueBtn.addEventListener('click', () => {
+                cartModal.style.display = 'none';
+            });
+
+            finishOrderBtn.addEventListener('click', () => {
+                cartModal.style.display = 'none';
+                serviceModal.style.display = 'flex';
+            });
+
+            closeServiceModalBtn.addEventListener('click', () => {
+                serviceModal.style.display = 'none';
+            });
+            
+            // Lógica de redirecionamento para a página de pagamento
+            pickupBtn.addEventListener('click', () => {
+                serviceModal.style.display = 'none';
+                sessionStorage.removeItem('cartItems');
+                window.location.href = 'pagamento.html';
+            });
+
+            deliveryBtn.addEventListener('click', () => {
+                serviceModal.style.display = 'none';
+                addressModal.style.display = 'flex';
+            });
+            
+            closeAddressModalBtn.addEventListener('click', () => {
+                addressModal.style.display = 'none';
+            });
+            
+            // Lógica de redirecionamento para a página de pagamento após confirmar o endereço
+            addressForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const street = streetInput.value;
+                const number = numberInput.value;
+                const neighborhood = neighborhoodInput.value;
+                const complement = complementInput.value;
+                
+                sessionStorage.removeItem('cartItems');
+                window.location.href = 'pagamento.html';
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === buildModal) {
+                    buildModal.style.display = 'none';
+                }
+                if (event.target === readyMadeModal) {
+                    readyMadeModal.style.display = 'none';
+                }
+                if (event.target === cartModal) {
+                    cartModal.style.display = 'none';
+                }
+                if (event.target === serviceModal) {
+                    serviceModal.style.display = 'none';
+                }
+                if (event.target === addressModal) {
+                    addressModal.style.display = 'none';
+                }
+            });
+
+            loadCartFromSession();
+        });
+    </script>
+</body>
+</html>

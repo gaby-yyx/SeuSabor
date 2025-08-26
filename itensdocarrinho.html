@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Sabor - Carrinho</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --cor-verde: #4CAF50;
+            --cor-amarelo: #FFD700;
+            --cor-amarelo-escuro: #FFC107;
+            --cor-cinza-claro: #f4f4f4;
+            --cor-cinza-escuro: #333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-cinza-claro);
+            color: var(--cor-cinza-escuro);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 2rem 0;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cor-verde);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--cor-amarelo);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--cor-amarelo-escuro);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        #cartItemsList {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+            border-top: 2px solid #ccc;
+        }
+
+        #cartItemsList li {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .item-price {
+            color: var(--cor-verde);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .item-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            border-top: 3px solid var(--cor-verde);
+            padding-top: 1rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #888;
+            font-size: 1.2rem;
+            padding: 4rem 0;
+        }
+
+        .cart-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .btn-modal {
+            flex: 1;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: none;
+        }
+
+        .btn-continue {
+            background-color: #ddd;
+            color: var(--cor-cinza-escuro);
+        }
+
+        .btn-finish-order {
+            background-color: var(--cor-verde);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Seu<span>Sabor</span></div>
+    </header>
+
+    <main class="container">
+        <h2>Seu Carrinho</h2>
+        <ul id="cartItemsList">
+        </ul>
+        <div class="cart-total">
+            Total: R$ <span id="cartTotalPrice">0.00</span>
+        </div>
+        <div class="cart-buttons">
+            <button class="btn-modal btn-continue" id="continueBtn">Continuar Pedindo</button>
+            <button class="btn-modal btn-finish-order" id="finishOrderBtn">Finalizar Pedido</button>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsList = document.getElementById('cartItemsList');
+            const cartTotalPrice = document.getElementById('cartTotalPrice');
+            const continueBtn = document.getElementById('continueBtn');
+            const finishOrderBtn = document.getElementById('finishOrderBtn');
+
+            function renderCartItems() {
+                const storedCart = sessionStorage.getItem('cartItems');
+                if (storedCart) {
+                    const cartItems = JSON.parse(storedCart);
+                    let total = 0;
+                    cartItemsList.innerHTML = '';
+                    
+                    if (cartItems.length === 0) {
+                        cartItemsList.innerHTML = '<li class="empty-cart">Seu carrinho está vazio.</li>';
+                    } else {
+                        cartItems.forEach(item => {
+                            const listItem = document.createElement('li');
+                            const details = item.details ? `<p class="item-description">${item.details}</p>` : '';
+                            listItem.innerHTML = `
+                                <div class="item-details">
+                                    <span class="item-name">${item.name}</span>
+                                    <span class="item-price">R$ ${item.price.toFixed(2)}</span>
+                                </div>
+                                ${details}
+                            `;
+                            cartItemsList.appendChild(listItem);
+                            total += item.price;
+                        });
+                    }
+                    cartTotalPrice.textContent = total.toFixed(2);
+                } else {
+                    cartItemsList.innerHTML = '<li class="empty-cart">Seu carrinho está vazio.</li>';
+                    cartTotalPrice.textContent = '0.00';
+                }
+            }
+
+            continueBtn.addEventListener('click', () => {
+                window.location.href = 'index.html';
+            });
+
+            finishOrderBtn.addEventListener('click', () => {
+                alert('Pedido finalizado! Obrigado por comprar conosco.');
+                sessionStorage.removeItem('cartItems');
+                window.location.href = 'index.html';
+            });
+
+            renderCartItems();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Sabor - Pagamento</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --cor-verde: #4CAF50;
+            --cor-amarelo: #FFD700;
+            --cor-amarelo-escuro: #FFC107;
+            --cor-cinza-claro: #f4f4f4;
+            --cor-cinza-escuro: #333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-cinza-claro);
+            color: var(--cor-cinza-escuro);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 2rem 0;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cor-verde);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--cor-amarelo);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--cor-amarelo-escuro);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .payment-summary {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .payment-summary span {
+            color: var(--cor-verde);
+            font-size: 2rem;
+        }
+
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-finish-payment {
+            padding: 1.2rem;
+            background-color: var(--cor-verde);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn-finish-payment:hover {
+            background-color: #388e3c;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 1.5rem;
+            color: var(--cor-verde);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .back-link:hover {
+            color: var(--cor-amarelo-escuro);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Seu<span>Sabor</span></div>
+    </header>
+
+    <main class="container">
+        <h2>Confirme seu Pagamento</h2>
+        
+        <div class="payment-summary">
+            Total a Pagar: R$ <span id="paymentTotal">0.00</span>
+        </div>
+
+        <form id="paymentForm">
+            <div class="form-group">
+                <label for="name">Nome Completo</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="cardNumber">Número do Cartão</label>
+                <input type="text" id="cardNumber" required>
+            </div>
+            <div class="form-group">
+                <label for="expiryDate">Validade</label>
+                <input type="text" id="expiryDate" placeholder="MM/AA" required>
+            </div>
+            <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" required>
+            </div>
+            <button type="submit" class="btn-finish-payment">Confirmar Pagamento</button>
+        </form>
+
+        <a href="index.html" class="back-link">Voltar para o Início</a>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const paymentTotal = document.getElementById('paymentTotal');
+            const paymentForm = document.getElementById('paymentForm');
+
+            function getCartTotal() {
+                const storedCart = sessionStorage.getItem('cartItems');
+                if (storedCart) {
+                    const cartItems = JSON.parse(storedCart);
+                    const total = cartItems.reduce((sum, item) => sum + item.price, 0);
+                    return total.toFixed(2);
+                }
+                return '0.00';
+            }
+
+            paymentTotal.textContent = getCartTotal();
+
+            paymentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Pagamento processado com sucesso! Seu pedido está a caminho. Obrigado por escolher o Seu Sabor!');
+                sessionStorage.removeItem('cartItems');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>
